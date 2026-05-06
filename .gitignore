@@ -1,0 +1,23 @@
+# Git 루트(이 폴더)에서 `git init` 했을 때 흔히 생기는 것
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE (로컬 설정만 제외하고 싶으면 주석 처리)
+.idea/
+
+# 비밀·로컬 환경 변수
+.env
+.env.local
+.env.*.local

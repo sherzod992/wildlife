@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "jetson_deploy",
+			"path": "../../../../../Downloads/jetson_deploy"
+		},
+		{
+			"name": "aram_animal",
+			"path": "../../.."
+		}
+	],
+	"settings": {}
+}

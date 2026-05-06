@@ -1,0 +1,10 @@
+프론트엔드,
+새로운 터미널 열고, wsl -> cd -> npm run dev -- --host 0.0.0.0 --port 5173
+
+
+wsl
+cd /mnt/c/Users/PC/Desktop/aram_animal/aram_animal/src/frontend
+npm run dev -- --host 0.0.0.0 --port 5173
+
+백엔드 
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8100 --reload
