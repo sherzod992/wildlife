@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import RESULT_DIR, UPLOAD_DIR
 from .inference import AnimalPipeline
-from .schemas import AnalyzeResponse, PredictionItem
+from .schemas import AnalyzeResponse, PredictionItem, YoloDetection
 
 app = FastAPI(title="Aram Animal Demo API")
 
@@ -49,6 +49,7 @@ async def analyze_image(file: UploadFile = File(...)) -> AnalyzeResponse:
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"분석 중 오류: {exc}") from exc
 
+    det = result.get("detection")
     return AnalyzeResponse(
         original_image=f"/static/uploads/{upload_name}",
         cropped_image=f"/static/results/{result['cropped_image']}",
@@ -56,4 +57,5 @@ async def analyze_image(file: UploadFile = File(...)) -> AnalyzeResponse:
             PredictionItem(label=item["label"], confidence=item["confidence"])
             for item in result["predictions"]
         ],
+        detection=YoloDetection(**det) if det else None,
     )

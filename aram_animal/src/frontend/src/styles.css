@@ -9,7 +9,7 @@
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, #ffffff 0%, #f1f8ff 100%);
+  background: #f3f4f6;
 }
 
 .page {
@@ -23,6 +23,10 @@ body {
 .content {
   width: min(960px, 100%);
   text-align: center;
+}
+
+.content--wide {
+  width: min(1200px, 100%);
 }
 
 h1,
@@ -81,16 +85,6 @@ h2 {
   margin: 0;
 }
 
-button {
-  border: none;
-  background: #0b65e7;
-  color: white;
-  border-radius: 8px;
-  padding: 12px 22px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .progress-wrap {
   width: min(420px, 90%);
   display: flex;
@@ -113,62 +107,216 @@ button {
   transition: width 0.2s ease;
 }
 
+/* —— 결과 카드 · 3단 파이프라인 —— */
 .result-card {
   margin: 0 auto;
-  width: min(1000px, 100%);
+  width: 100%;
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(31, 41, 55, 0.12);
-  padding: 30px;
+  padding: 32px 28px 28px;
+  text-align: left;
 }
 
-.result-card p {
-  margin-top: 10px;
-  color: #4b5563;
+.result-header {
+  text-align: center;
+  margin-bottom: 28px;
 }
 
-.result-body {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 24px;
-  align-items: center;
+.result-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
 }
 
-.result-body img {
-  width: 100%;
+.result-subtitle {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.pipeline {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pipeline-panel {
+  flex: 1 1 240px;
+  min-width: 200px;
+  max-width: 340px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
-  object-fit: cover;
+  background: #fafafa;
 }
 
-.result-body ul {
+.pipeline-panel--results {
+  max-width: 320px;
+}
+
+.pipeline-panel-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.pipeline-panel-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.45;
+}
+
+.pipeline-panel-desc--spacer {
+  min-height: 2.6em;
+}
+
+.flow-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 0 4px;
+}
+
+.flow-arrow-icon {
+  font-size: 28px;
+  font-weight: 300;
+  color: #0b65e7;
+  line-height: 1;
+}
+
+.panel-image-frame {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  overflow: hidden;
+}
+
+.panel-image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.detect-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.detect-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.bbox {
+  position: absolute;
+  border: 2px solid #e53935;
+  border-radius: 2px;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.bbox-label {
+  position: absolute;
+  transform: translateY(-100%);
+  margin-top: -4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: #e53935;
+  border-radius: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.prediction-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .label-row {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.pred-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.pred-pct {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b65e7;
 }
 
 .bar {
-  height: 11px;
+  height: 10px;
   border-radius: 999px;
   background: #e5f0ff;
   overflow: hidden;
 }
 
-.bar > div {
+.bar-fill {
   height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.bar-fill--primary {
   background: #0b65e7;
+}
+
+.bar-fill--secondary {
+  background: #7eb6ff;
+}
+
+.result-actions {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.btn-pipeline {
+  border: none;
+  background: #0b65e7;
+  color: #fff;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  max-width: 480px;
+}
+
+.btn-pipeline:hover {
+  background: #0954c0;
 }
 
 .error {
   margin-top: 14px;
+  text-align: center;
   color: #dc2626;
   font-weight: 600;
 }
@@ -183,8 +331,18 @@ button {
     font-size: 18px;
   }
 
-  .result-body {
-    grid-template-columns: 1fr;
+  .flow-arrow {
+    display: none;
+  }
+
+  .pipeline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pipeline-panel,
+  .pipeline-panel--results {
+    max-width: none;
   }
 
   .format-row {

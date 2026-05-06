@@ -59,7 +59,9 @@ class AnimalPipeline:
             return image
         return image[y1:y2, x1:x2]
 
-    def _extract_first_detection(self, yolo_result: Any) -> list[float] | None:
+    def _extract_first_detection(
+        self, yolo_result: Any
+    ) -> tuple[list[float], str] | None:
         boxes = yolo_result.boxes
         if boxes is None or len(boxes) == 0:
             return None
@@ -67,16 +69,32 @@ class AnimalPipeline:
         conf_tensor = boxes.conf
         best_index = int(torch.argmax(conf_tensor).item())
         best_box = boxes.xyxy[best_index].tolist()
-        return best_box
+        cls_id = int(boxes.cls[best_index].item())
+        names = getattr(yolo_result, "names", None) or {}
+        label = str(names.get(cls_id, cls_id))
+        return best_box, label
 
     def run(self, image_path: Path) -> dict[str, Any]:
         yolo_results = self.yolo_model.predict(str(image_path), verbose=False)
         first = yolo_results[0]
-        box = self._extract_first_detection(first)
+        det = self._extract_first_detection(first)
+        box = det[0] if det else None
+        yolo_class_name = det[1] if det else None
 
         image_bgr = cv2.imread(str(image_path))
         if image_bgr is None:
             raise ValueError("이미지를 읽을 수 없습니다.")
+
+        detection: dict[str, Any] | None = None
+        if box is not None and yolo_class_name is not None:
+            detection = {
+                "label": yolo_class_name,
+                "yolo_detector_label": yolo_class_name,
+                "x1": float(box[0]),
+                "y1": float(box[1]),
+                "x2": float(box[2]),
+                "y2": float(box[3]),
+            }
 
         cropped = image_bgr if box is None else self._safe_crop(image_bgr, box)
         cropped_name = f"{uuid4().hex}_crop.jpg"
@@ -102,7 +120,11 @@ class AnimalPipeline:
                 }
             )
 
+        if detection is not None and predictions:
+            detection["label"] = predictions[0]["label"]
+
         return {
             "cropped_image": cropped_name,
             "predictions": predictions,
+            "detection": detection,
         }
